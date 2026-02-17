@@ -1,0 +1,91 @@
+.wrapper {
+  display: grid;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(18, 18, 26, 0.55);
+  color: rgba(234, 234, 242, 0.92);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: rgba(18, 18, 26, 0.75);
+}
+
+.btnDanger {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.btnDanger:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.row {
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(10, 10, 14, 0.35);
+  color: rgba(234, 234, 242, 0.92);
+  cursor: pointer;
+
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.row:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(10, 10, 14, 0.55);
+}
+
+.rowSelected {
+  border-color: rgba(99, 102, 241, 0.8);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.meta {
+  font-size: 13px;
+  color: rgba(234, 234, 242, 0.88);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  min-width: 0;
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(234, 234, 242, 0.65);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  min-width: 0;
+}
+
+.error {
+  color: #fb7185;
+  font-size: 13px;
+}

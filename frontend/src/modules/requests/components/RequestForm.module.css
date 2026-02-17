@@ -1,0 +1,102 @@
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  color: rgba(234, 234, 242, 0.72);
+}
+
+.input,
+.select {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(10, 10, 14, 0.55);
+  color: rgba(234, 234, 242, 0.92);
+  padding: 0 12px;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.error {
+  color: #fb7185;
+  font-size: 12px;
+}
+
+.radioGroup {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(10, 10, 14, 0.35);
+}
+
+.radioTitle {
+  font-size: 13px;
+  color: rgba(234, 234, 242, 0.72);
+  margin: 0;
+}
+
+.radioRow {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.radioItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(18, 18, 26, 0.55);
+}
+
+.radioItem input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #8b5cf6;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(99, 102, 241, 0.18);
+  color: rgba(234, 234, 242, 0.95);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: rgba(99, 102, 241, 0.28);
+}
+
+.createdBox {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(16, 185, 129, 0.12);
+  color: rgba(234, 234, 242, 0.92);
+}

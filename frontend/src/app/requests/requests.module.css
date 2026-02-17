@@ -1,0 +1,68 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 600px at 20% 10%, rgba(99, 102, 241, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 30%, rgba(16, 185, 129, 0.14), transparent 55%),
+    #0b0b0f;
+  color: #eaeaf2;
+}
+
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 60px;
+  display: grid;
+  gap: 18px;
+}
+
+.header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: rgba(234, 234, 242, 0.72);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background: rgba(18, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
+
+.cardTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: rgba(234, 234, 242, 0.92);
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: rgba(234, 234, 242, 0.62);
+}
