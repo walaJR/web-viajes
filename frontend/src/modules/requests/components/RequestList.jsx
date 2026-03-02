@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import { getRequests, deleteRequest } from "../lib/api";
 import RequestListSkeleton from "./RequestListSkeleton";
 import styles from "./RequestList.module.css";
 
 export default function RequestList() {
+  const { t } = useTranslation();
+
   const [items, setItems] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -24,7 +28,9 @@ export default function RequestList() {
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const onDelete = async () => {
     if (!selectedId) return;
@@ -44,9 +50,17 @@ export default function RequestList() {
       {err && <div className={styles.error}>{err}</div>}
 
       <div className={styles.toolbar}>
-        <button className={styles.btn} onClick={load}>Recargar</button>
-        <button className={`${styles.btn} ${styles.btnDanger}`} onClick={onDelete} disabled={!selectedId}>
-          Eliminar seleccionada
+        <button className={styles.btn} onClick={load} type="button">
+          {t("actions.reload")}
+        </button>
+
+        <button
+          className={`${styles.btn} ${styles.btnDanger}`}
+          onClick={onDelete}
+          disabled={!selectedId}
+          type="button"
+        >
+          {t("actions.deleteSelected")}
         </button>
       </div>
 
@@ -59,9 +73,13 @@ export default function RequestList() {
             className={`${styles.row} ${selectedId === r.id ? styles.rowSelected : ""}`}
           >
             <div className={styles.meta}>
-              <b>ID:</b> {r.id} &nbsp;|&nbsp; <b>Cliente:</b> {r.clientName} &nbsp;|&nbsp; <b>Estado:</b> {r.status}
+              <b>{t("list.id")}:</b> {r.id} &nbsp;|&nbsp; <b>{t("list.client")}:</b> {r.clientName}
+              &nbsp;|&nbsp; <b>{t("list.state")}:</b> {r.status}
             </div>
-            <div className={styles.sub}>{r.origin} → {r.destination}</div>
+
+            <div className={styles.sub}>
+              {r.origin} → {r.destination}
+            </div>
           </button>
         ))}
       </div>

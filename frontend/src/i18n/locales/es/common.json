@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "Agencia de Viajes",
+    "subtitle": "Registro y gestión de solicitudes de viaje"
+  },
+  "actions": {
+    "register": "Registrar",
+    "reload": "Recargar",
+    "deleteSelected": "Eliminar seleccionada"
+  },
+  "form": {
+    "registerTitle": "Registrar solicitud",
+    "dni": "DNI / Identificación",
+    "email": "Email",
+    "clientName": "Nombre del cliente (búsqueda)",
+    "origin": "Origen",
+    "destination": "Destino",
+    "tripType": "Tipo de viaje",
+    "departureAt": "Fecha y hora de salida",
+    "returnAt": "Fecha y hora de regreso",
+    "status": "Estado",
+    "status_pending": "Pendiente",
+    "status_inProgress": "En proceso",
+    "status_done": "Finalizada",
+    "tripType_business": "Negocios",
+    "tripType_tourism": "Turismo",
+    "tripType_other": "Otros",
+    "createdId": "ID solicitud",
+    "createdAt": "Registrada"
+  },
+  "list": {
+    "title": "Listado de solicitudes",
+    "id": "ID",
+    "client": "Cliente",
+    "state": "Estado"
+  },
+  "validation": {
+    "required": "Campo requerido",
+    "email": "Email inválido"
+  }
+}

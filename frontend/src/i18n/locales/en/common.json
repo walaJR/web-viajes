@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "Travel Agency",
+    "subtitle": "Trip request registration and management"
+  },
+  "actions": {
+    "register": "Register",
+    "reload": "Reload",
+    "deleteSelected": "Delete selected"
+  },
+  "form": {
+    "registerTitle": "Register request",
+    "dni": "DNI / ID",
+    "email": "Email",
+    "clientName": "Client name (search)",
+    "origin": "Origin",
+    "destination": "Destination",
+    "tripType": "Trip type",
+    "departureAt": "Departure date and time",
+    "returnAt": "Return date and time",
+    "status": "Status",
+    "status_pending": "Pending",
+    "status_inProgress": "In progress",
+    "status_done": "Finished",
+    "tripType_business": "Business",
+    "tripType_tourism": "Tourism",
+    "tripType_other": "Other",
+    "createdId": "Request ID",
+    "createdAt": "Registered at"
+  },
+  "list": {
+    "title": "Requests list",
+    "id": "ID",
+    "client": "Client",
+    "state": "Status"
+  },
+  "validation": {
+    "required": "Required field",
+    "email": "Invalid email"
+  }
+}

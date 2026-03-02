@@ -1,218 +1,183 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
 import { createRequest } from "../lib/api";
-import { validateClient } from "../lib/clientValidation";
 import styles from "./RequestForm.module.css";
 
 const CLIENTS = ["Esteban Castro Paredes", "Camila Rojas", "Juan Pérez", "María González"];
 
 export default function RequestForm({ onCreated }) {
-  const [form, setForm] = useState({
-    dni: "",
-    email: "",
-    clientName: "",
-    origin: "Santiago, Chile",
-    destination: "Madrid, España",
-    tripType: "turismo",
-    departureAt: "",
-    returnAt: "",
-    status: "pendiente",
-  });
+  const { t } = useTranslation();
 
-  const [touched, setTouched] = useState({});
   const [serverErr, setServerErr] = useState("");
   const [lastCreated, setLastCreated] = useState(null);
 
-  const errors = useMemo(() => validateClient(form), [form]);
-  const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
-  const fieldErr = (k) => touched[k] && errors[k];
+  const defaultValues = useMemo(
+    () => ({
+      dni: "",
+      email: "",
+      clientName: "",
+      origin: "Santiago, Chile",
+      destination: "Madrid, España",
+      tripType: "turismo",
+      departureAt: "",
+      returnAt: "",
+      status: "pendiente",
+    }),
+    []
+  );
 
-  const submit = async (e) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm({
+    defaultValues,
+    mode: "onBlur",
+  });
+
+  const onSubmit = async (data) => {
     setServerErr("");
-
-    setTouched({
-      dni: true, email: true, clientName: true, origin: true, destination: true,
-      tripType: true, departureAt: true, returnAt: true, status: true,
-    });
-
-    if (Object.keys(errors).length > 0) return;
-
     try {
-      const created = await createRequest(form);
+      const created = await createRequest(data);
       setLastCreated(created);
       onCreated?.(created);
 
-      setForm((p) => ({
-        ...p,
-        dni: "",
-        email: "",
-        clientName: "",
-        departureAt: "",
-        returnAt: "",
-        status: "pendiente",
-        tripType: "turismo",
-      }));
-      setTouched({});
-    } catch (err) {
-      setServerErr(err.message);
+      // Mantengo origin/destination como estaban (opcional), limpio el resto
+      reset({
+        ...defaultValues,
+        origin: data.origin,
+        destination: data.destination,
+      });
+    } catch (e) {
+      setServerErr(e.message);
     }
   };
 
   return (
-    <form onSubmit={submit} className={styles.form}>
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       {serverErr && <p className={styles.error}>{serverErr}</p>}
 
       {lastCreated && (
         <div className={styles.createdBox}>
-          <div><b>ID solicitud:</b> {lastCreated.id}</div>
-          <div><b>Registrada:</b> {lastCreated.registeredAt}</div>
+          <div>
+            <b>{t("form.createdId")}:</b> {lastCreated.id}
+          </div>
+          <div>
+            <b>{t("form.createdAt")}:</b> {lastCreated.registeredAt}
+          </div>
         </div>
       )}
 
       <div className={styles.field}>
-        <div className={styles.label}>DNI / Identificación</div>
-        <input
-          className={styles.input}
-          value={form.dni}
-          onChange={(e) => set("dni", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, dni: true }))}
-        />
-        {fieldErr("dni") && <div className={styles.error}>{errors.dni}</div>}
+        <div className={styles.label}>{t("form.dni")}</div>
+        <input className={styles.input} {...register("dni", { required: t("validation.required") })} />
+        {errors.dni && <div className={styles.error}>{errors.dni.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Email</div>
+        <div className={styles.label}>{t("form.email")}</div>
         <input
           className={styles.input}
-          value={form.email}
-          onChange={(e) => set("email", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+          {...register("email", {
+            required: t("validation.required"),
+            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("validation.email") },
+          })}
         />
-        {fieldErr("email") && <div className={styles.error}>{errors.email}</div>}
+        {errors.email && <div className={styles.error}>{errors.email.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Nombre del cliente (búsqueda)</div>
+        <div className={styles.label}>{t("form.clientName")}</div>
         <input
           className={styles.input}
           list="clients"
-          value={form.clientName}
-          onChange={(e) => set("clientName", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, clientName: true }))}
+          {...register("clientName", { required: t("validation.required") })}
         />
         <datalist id="clients">
-          {CLIENTS.map((c) => <option key={c} value={c} />)}
+          {CLIENTS.map((c) => (
+            <option key={c} value={c} />
+          ))}
         </datalist>
-        {fieldErr("clientName") && <div className={styles.error}>{errors.clientName}</div>}
+        {errors.clientName && <div className={styles.error}>{errors.clientName.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Origen</div>
+        <div className={styles.label}>{t("form.origin")}</div>
+        <input className={styles.input} {...register("origin", { required: t("validation.required") })} />
+        {errors.origin && <div className={styles.error}>{errors.origin.message}</div>}
+      </div>
+
+      <div className={styles.field}>
+        <div className={styles.label}>{t("form.destination")}</div>
         <input
           className={styles.input}
-          value={form.origin}
-          onChange={(e) => set("origin", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, origin: true }))}
+          {...register("destination", { required: t("validation.required") })}
         />
-        {fieldErr("origin") && <div className={styles.error}>{errors.origin}</div>}
+        {errors.destination && <div className={styles.error}>{errors.destination.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Destino</div>
-        <input
-          className={styles.input}
-          value={form.destination}
-          onChange={(e) => set("destination", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, destination: true }))}
-        />
-        {fieldErr("destination") && <div className={styles.error}>{errors.destination}</div>}
-      </div>
-
-      <div className={styles.field}>
-        <div className={styles.label}>Tipo de viaje</div>
-        <select
-          className={styles.select}
-          value={form.tripType}
-          onChange={(e) => set("tripType", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, tripType: true }))}
-        >
-          <option value="negocios">Negocios</option>
-          <option value="turismo">Turismo</option>
-          <option value="otros">Otros</option>
+        <div className={styles.label}>{t("form.tripType")}</div>
+        <select className={styles.select} {...register("tripType", { required: t("validation.required") })}>
+          <option value="negocios">{t("form.tripType_business")}</option>
+          <option value="turismo">{t("form.tripType_tourism")}</option>
+          <option value="otros">{t("form.tripType_other")}</option>
         </select>
-        {fieldErr("tripType") && <div className={styles.error}>{errors.tripType}</div>}
+        {errors.tripType && <div className={styles.error}>{errors.tripType.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Fecha y hora de salida</div>
+        <div className={styles.label}>{t("form.departureAt")}</div>
         <input
           className={styles.input}
           type="datetime-local"
-          value={form.departureAt}
-          onChange={(e) => set("departureAt", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, departureAt: true }))}
+          {...register("departureAt", { required: t("validation.required") })}
         />
-        {fieldErr("departureAt") && <div className={styles.error}>{errors.departureAt}</div>}
+        {errors.departureAt && <div className={styles.error}>{errors.departureAt.message}</div>}
       </div>
 
       <div className={styles.field}>
-        <div className={styles.label}>Fecha y hora de regreso</div>
+        <div className={styles.label}>{t("form.returnAt")}</div>
         <input
           className={styles.input}
           type="datetime-local"
-          value={form.returnAt}
-          onChange={(e) => set("returnAt", e.target.value)}
-          onBlur={() => setTouched((t) => ({ ...t, returnAt: true }))}
+          {...register("returnAt", { required: t("validation.required") })}
         />
-        {fieldErr("returnAt") && <div className={styles.error}>{errors.returnAt}</div>}
+        {errors.returnAt && <div className={styles.error}>{errors.returnAt.message}</div>}
       </div>
 
       <div className={styles.radioGroup}>
-        <p className={styles.radioTitle}>Estado</p>
+        <p className={styles.radioTitle}>{t("form.status")}</p>
+
         <div className={styles.radioRow}>
           <label className={styles.radioItem}>
-            <input
-              type="radio"
-              name="status"
-              value="pendiente"
-              checked={form.status === "pendiente"}
-              onChange={(e) => set("status", e.target.value)}
-              onBlur={() => setTouched((t) => ({ ...t, status: true }))}
-            />
-            Pendiente
+            <input type="radio" value="pendiente" {...register("status", { required: t("validation.required") })} />
+            {t("form.status_pending")}
           </label>
 
           <label className={styles.radioItem}>
-            <input
-              type="radio"
-              name="status"
-              value="en_proceso"
-              checked={form.status === "en_proceso"}
-              onChange={(e) => set("status", e.target.value)}
-              onBlur={() => setTouched((t) => ({ ...t, status: true }))}
-            />
-            En proceso
+            <input type="radio" value="en_proceso" {...register("status", { required: t("validation.required") })} />
+            {t("form.status_inProgress")}
           </label>
 
           <label className={styles.radioItem}>
-            <input
-              type="radio"
-              name="status"
-              value="finalizada"
-              checked={form.status === "finalizada"}
-              onChange={(e) => set("status", e.target.value)}
-              onBlur={() => setTouched((t) => ({ ...t, status: true }))}
-            />
-            Finalizada
+            <input type="radio" value="finalizada" {...register("status", { required: t("validation.required") })} />
+            {t("form.status_done")}
           </label>
         </div>
-        {fieldErr("status") && <div className={styles.error}>{errors.status}</div>}
+
+        {errors.status && <div className={styles.error}>{errors.status.message}</div>}
       </div>
 
       <div className={styles.actions}>
-        <button className={styles.button} type="submit">Registrar</button>
+        <button className={styles.button} type="submit" disabled={isSubmitting}>
+          {t("actions.register")}
+        </button>
       </div>
     </form>
   );
